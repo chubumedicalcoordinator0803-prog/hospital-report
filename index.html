@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>医業収益180億円に向けた経営改善ダッシュボード</title>
+<style>
+:root{--navy:#10243f;--blue:#1f5f99;--sky:#e9f3fb;--green:#0f766e;--red:#b42318;--amber:#b7791f;--gray:#eef2f6;--dark:#1f2937;--muted:#6b7280;--line:#d7dee8;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--dark);line-height:1.55}
+.page{width:1180px;min-height:820px;margin:24px auto;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 40px rgba(16,36,63,.12)}
+header{background:linear-gradient(135deg,var(--navy),#173b66);color:#fff;padding:28px 34px 24px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{font-size:14px;letter-spacing:.08em;opacity:.85;font-weight:700}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.15;letter-spacing:.02em}
+.subtitle{font-size:17px;opacity:.92;font-weight:600}
+.content{padding:26px 30px 32px}
+.headline{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-bottom:18px}
+.conclusion{border-left:8px solid var(--blue);background:#f7fbff;padding:18px 20px;border-radius:12px}
+.conclusion h2,.warning h2{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.conclusion p,.warning p{margin:0;font-size:15px;font-weight:650}
+.warning{border-left:8px solid var(--amber);background:#fff8ed;padding:18px 20px;border-radius:12px}
+.warning h2{color:#7c4a03}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;min-height:120px}
+.kpi .label{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:6px}
+.kpi .value{font-size:31px;font-weight:850;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.kpi .unit{font-size:15px;margin-left:2px;color:var(--navy);font-weight:700}
+.kpi .note{margin-top:9px;font-size:12px;color:var(--muted);font-weight:600}
+.kpi.red .value{color:var(--red)}.kpi.green .value{color:var(--green)}.kpi.blue .value{color:var(--blue)}
+.section{margin-top:22px}
+.section-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.section-title .bar{width:8px;height:25px;background:var(--blue);border-radius:6px}
+.section-title h2{margin:0;font-size:22px;color:var(--navy)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--navy)}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1f5;font-size:14px;font-weight:650}
+.row:last-child{border-bottom:0}
+.num{font-weight:850;color:var(--navy);white-space:nowrap}.num.red{color:var(--red)}.num.green{color:var(--green)}.num.amber{color:var(--amber)}
+.meter{width:100%;height:12px;background:#e8edf3;border-radius:999px;overflow:hidden;margin-top:8px}
+.fill{height:100%;border-radius:999px;background:var(--blue)}.fill.green{background:var(--green)}.fill.amber{background:var(--amber)}
+.target-line{display:flex;gap:12px;align-items:stretch;margin-top:10px}
+.target-box{flex:1;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;text-align:center}
+.target-box .small{font-size:12px;color:var(--muted);font-weight:700}
+.target-box .big{margin-top:4px;font-size:22px;font-weight:850;color:var(--navy)}
+.arrow{align-self:center;font-size:24px;color:var(--muted);font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow:hidden;border-radius:12px}
+th{background:#eef5fb;color:var(--navy);text-align:left;padding:9px 10px;font-size:12px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #edf1f5;vertical-align:top;font-weight:600}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:850;background:var(--sky);color:var(--blue);white-space:nowrap}
+.pill.red{background:#fff1f0;color:var(--red)}.pill.green{background:#e9f7f4;color:var(--green)}.pill.amber{background:#fff6e5;color:var(--amber)}
+.logic{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:8px;align-items:stretch;margin-top:4px}
+.logic-box{padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}
+.logic-box h3{margin:0 0 8px;color:var(--navy);font-size:16px}
+.logic-box p{margin:0;font-size:13px;font-weight:650;color:#374151}
+.logic-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--blue);font-weight:900}
+.insight{background:linear-gradient(135deg,#f7fbff,#fff);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.insight strong{color:var(--navy)}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px}
+.mini{font-size:12px;color:var(--muted);font-weight:650}
+@media print{body{background:#fff}.page{margin:0;width:297mm;min-height:210mm;box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+<div class="eyebrow">経営会議・院長レク用ダッシュボード</div>
+<h1>医業収益180億円に向けた経営改善方針</h1>
+<div class="subtitle">黒字化に向けた逆算と、2026年度に追うべき数字</div>
+</header>
+<section class="content">
+
+<div class="headline">
+<div class="conclusion">
+<h2>結論：180億円は黒字化ラインではなく、第一関門である</h2>
+<p>医業費用223億円、補助金・繰入等30億円を前提にすると、収支均衡には医業収益193億円が必要。まず169億円から180億円へ戻し、赤字幅を約半減させる。</p>
+</div>
+<div class="warning">
+<h2>主戦場は入院</h2>
+<p>4月速報では外来は3.68億円で目標圏。入院は10.09億円で目標11.3億円に対し約1.21億円不足。</p>
+</div>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi red"><div class="label">2025年度 医業収益</div><div class="value">169<span class="unit">億円</span></div><div class="note">現状の出発点</div></div>
+<div class="kpi blue"><div class="label">第一関門</div><div class="value">180<span class="unit">億円</span></div><div class="note">月15億円：赤字約半減ライン</div></div>
+<div class="kpi green"><div class="label">実質均衡ライン</div><div class="value">193<span class="unit">億円</span></div><div class="note">223億円 − 補助金等30億円</div></div>
+<div class="kpi red"><div class="label">4月 新規入院不足</div><div class="value">164<span class="unit">人/月</span></div><div class="note">1日あたり5.5人不足</div></div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>1. 損益構造の逆算</h2></div>
+<div class="two-col">
+<div class="card">
+<h3>2025年度の大きな構造</h3>
+<div class="row"><span>医業費用</span><span class="num red">約223億円</span></div>
+<div class="row"><span>医業収益</span><span class="num">約169億円</span></div>
+<div class="row"><span>補助金・繰入等</span><span class="num green">約30億円</span></div>
+<div class="row"><span>総収益</span><span class="num">約200億円</span></div>
+<div class="row"><span>最終損益</span><span class="num red">約▲22億円</span></div>
+</div>
+<div class="card">
+<h3>医業収益ごとの収支イメージ</h3>
+<table><thead><tr><th>医業収益</th><th>補助金等込み</th><th>223億円との差</th><th>位置づけ</th></tr></thead>
+<tbody>
+<tr><td>169億円</td><td>199億円</td><td><span class="pill red">▲24億円</span></td><td>現状</td></tr>
+<tr><td>180億円</td><td>210億円</td><td><span class="pill amber">▲13億円</span></td><td>第一関門</td></tr>
+<tr><td>190億円</td><td>220億円</td><td><span class="pill amber">▲3億円</span></td><td>次の射程</td></tr>
+<tr><td>193億円</td><td>223億円</td><td><span class="pill green">均衡</span></td><td>黒字化ライン</td></tr>
+</tbody></table>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>2. 月15億円の分解と4月速報</h2></div>
+<div class="three-col">
+<div class="card">
+<h3>月次目標</h3>
+<div class="target-line">
+<div class="target-box"><div class="small">外来</div><div class="big">3.7億円</div></div>
+<div class="arrow">+</div>
+<div class="target-box"><div class="small">入院</div><div class="big">11.3億円</div></div>
+</div>
+<div class="target-box" style="margin-top:10px;"><div class="small">医業収益合計</div><div class="big">15.0億円/月</div></div>
+</div>
+<div class="card">
+<h3>4月実績：外来</h3>
+<div class="row"><span>外来収益</span><span class="num green">3.68億円</span></div>
+<div class="row"><span>目標との差</span><span class="num amber">▲0.02億円</span></div>
+<div class="row"><span>外来単価</span><span class="num green">25,723円</span></div>
+<div class="row"><span>外来患者数</span><span class="num">14,320人</span></div>
+<div class="meter"><div class="fill green" style="width:99.5%"></div></div>
+<div class="mini">月3.7億円目標にほぼ到達。入口機能の維持・強化が課題。</div>
+</div>
+<div class="card">
+<h3>4月実績：入院</h3>
+<div class="row"><span>入院収益</span><span class="num red">10.09億円</span></div>
+<div class="row"><span>目標との差</span><span class="num red">▲1.21億円</span></div>
+<div class="row"><span>入院単価</span><span class="num amber">84,368円</span></div>
+<div class="row"><span>新規入院</span><span class="num red">1,036人</span></div>
+<div class="meter"><div class="fill amber" style="width:89.3%"></div></div>
+<div class="mini">不足の本丸。単価よりも新規入院・稼働率が課題。</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>3. 入院収益のボトルネック</h2></div>
+<div class="two-col">
+<div class="card">
+<h3>4月入院KPI</h3>
+<table><thead><tr><th>指標</th><th>4月実績</th><th>目標</th><th>差</th></tr></thead>
+<tbody>
+<tr><td>入院単価</td><td>84,368円</td><td>86,000円</td><td><span class="pill amber">▲1,632円</span></td></tr>
+<tr><td>一日平均入院患者数</td><td>398.5人</td><td>460人</td><td><span class="pill red">▲61.5人</span></td></tr>
+<tr><td>病床稼働率</td><td>82.2％</td><td>95.0％</td><td><span class="pill red">▲12.8pt</span></td></tr>
+<tr><td>新規入院患者数</td><td>1,036人</td><td>1,200人</td><td><span class="pill red">▲164人</span></td></tr>
+<tr><td>1日平均新規入院</td><td>34.5人</td><td>40人</td><td><span class="pill red">▲5.5人</span></td></tr>
+</tbody></table>
+</div>
+<div class="card">
+<h3>「選ばれない病院」論への整理</h3>
+<table><thead><tr><th>指標</th><th>2024年度</th><th>2025年度</th><th>増減</th></tr></thead>
+<tbody>
+<tr><td>延べ入院患者数</td><td>157,276人</td><td>153,611人</td><td><span class="pill red">▲3,665人</span></td></tr>
+<tr><td>新規入院患者数</td><td>12,293人</td><td>12,554人</td><td><span class="pill green">+261人</span></td></tr>
+<tr><td>月平均新規入院</td><td>1,024人</td><td>1,046人</td><td><span class="pill green">+22人</span></td></tr>
+<tr><td>平均在院日数</td><td>11.8日</td><td>11.2日</td><td><span class="pill amber">▲0.6日</span></td></tr>
+</tbody></table>
+<div class="insight" style="margin-top:12px;padding:12px;"><strong>解釈：</strong>延べ患者減少の主因は新規入院減ではなく、在院日数短縮と長期入院適正化。2025年度は急性期病院として病床を作り替えた年。</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>4. 月164人不足をどこで埋めるか</h2></div>
+<div class="card">
+<table><thead><tr><th>領域</th><th>月間上積み目標</th><th>1日換算</th><th>主な獲得導線</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>脳神経外科</td><td><span class="pill">+30人/月</span></td><td>+1.0人/日</td><td>救急、紹介、手術症例</td><td>医師2名参入による即効性</td></tr>
+<tr><td>循環器内科</td><td><span class="pill">+35人/月</span></td><td>+1.2人/日</td><td>心不全、心カテ、心雑音外来、透析CL連携</td><td>高単価症例・心カテ件数</td></tr>
+<tr><td>心臓血管外科</td><td><span class="pill">+15人/月</span></td><td>+0.5人/日</td><td>左心耳閉鎖術、弁膜症、足病、大血管</td><td>高単価手術・加算要件</td></tr>
+<tr><td>消化器内科</td><td><span class="pill">+40人/月</span></td><td>+1.3人/日</td><td>大腸がん精査、内視鏡、当日紹介</td><td>大腸がん導線・内視鏡件数</td></tr>
+<tr><td>消化器外科</td><td><span class="pill">+20人/月</span></td><td>+0.7人/日</td><td>大腸がん手術、腹腔鏡、消化器救急</td><td>悪性腫瘍・手術症例</td></tr>
+<tr><td>救急・総合内科ゼネラル</td><td><span class="pill">+24人/月</span></td><td>+0.8人/日</td><td>誤嚥性肺炎、心不全、尿路感染、蜂窩織炎</td><td>救急受入と病床回転の基盤</td></tr>
+<tr><td><strong>合計</strong></td><td><span class="pill green">+164人/月</span></td><td><strong>+5.5人/日</strong></td><td></td><td>月1,200人への不足分</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>5. 実行ロジック：入口と出口を同時に整える</h2></div>
+<div class="logic">
+<div class="logic-box"><h3>入口強化</h3><p>前方連携、救急受入、紹介患者、新患、重点疾患の導線を増やす。</p></div>
+<div class="logic-arrow">→</div>
+<div class="logic-box"><h3>急性期症例の流入</h3><p>脳外、循環器、心外、消化器内科・外科、ゼネラルケースを診療科別に管理する。</p></div>
+<div class="logic-arrow">→</div>
+<div class="logic-box"><h3>出口強化</h3><p>クリティカルパス、入退院支援、後方連携、再入院率低下で病床余力を作る。</p></div>
+</div>
+<div class="insight"><strong>最重要メッセージ：</strong>2025年度は必要度を守るため、90日超の長期入院患者を1日40名程度からひとけた台まで適正化した。2026年度は、その作り替えた病床に急性期症例を流し込み、新規入院1,200人/月を実現する。</div>
+</div>
+
+<div class="section">
+<div class="section-title"><div class="bar"></div><h2>6. 重点KPI</h2></div>
+<div class="card">
+<table><thead><tr><th>領域</th><th>重点KPI</th><th>目標</th><th>位置づけ</th></tr></thead>
+<tbody>
+<tr><td>医業収益</td><td>年間医業収益</td><td><span class="pill">180億円</span></td><td>第一関門</td></tr>
+<tr><td>月次収益</td><td>月間医業収益</td><td><span class="pill">15億円</span></td><td>月次管理の基準</td></tr>
+<tr><td>入院入口</td><td>新規入院患者数</td><td><span class="pill green">月1,200人</span></td><td>最重要KPI</td></tr>
+<tr><td>入院単価</td><td>入院単価</td><td><span class="pill">86,000円</span></td><td>高単価症例・加算維持</td></tr>
+<tr><td>病床運用</td><td>一日平均入院患者数</td><td><span class="pill">438〜460人</span></td><td>11.3億円/月の土台</td></tr>
+<tr><td>病床運用</td><td>在院日数</td><td><span class="pill">12日以下</span></td><td>急性期病床回転</td></tr>
+<tr><td>急性期機能</td><td>急性期総合入院体制加算3</td><td><span class="pill green">堅持</span></td><td>収益構造の中核</td></tr>
+<tr><td>パス</td><td>クリティカルパス適応率</td><td><span class="pill">40％</span></td><td>出口強化・再入院抑制</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="foot">
+<div>作成目的：天願院長レク・経営会議説明用｜医業収益180億円に向けた経営改善ダッシュボード</div>
+<div>次アクション：月164人不足の診療科別配分を部長ヒアリングで確定</div>
+</div>
+
+</section>
+</main>
+</body>
+</html>
